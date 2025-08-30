@@ -15,8 +15,9 @@ Students will practice the core ROS 2 commands and workfows covered in class (no
 • Basic familiarity with opening multiple terminals and sourcing ROS environment:
 
 
-| source /opt/ros/jazzy/setup.bash |
-| --- |
+```bash
+source /opt/ros/jazzy/setup.bash
+```
 
 
 If using the workshop Docker image, ensure you have GUI access (or use headless alternatives for commands that require GUI). If students use a VM, remind them to forward X or use the Docker image provided.
@@ -28,8 +29,12 @@ Each numbered step should be executed and documented in your report. Use separat
 ## 1) Create the workspace
 
 
-| mkdir -p ~/ras_ws/src<br>cd ~/ras_ws<br>colcon build<br>source install/setup.bash |
-| --- |
+```bash
+mkdir -p ~/ras_ws/src
+cd ~/ras_ws
+colcon build
+source install/setup.bash
+```
 
 
 • Note in your report: confrm install/setup.bash exists after build. If empty src/ , build will still create install/ and build/ directories.
@@ -39,17 +44,20 @@ Each numbered step should be executed and documented in your report. Use separat
 ## 2) Start turtlesim (Terminal A)
 
 
-| source /opt/ros/jazzy/setup.bash<br>ros2 run turtlesim turtlesim_node |
-| --- |
-
+```bash
+source /opt/ros/jazzy/setup.bash
+ros2 run turtlesim turtlesim_node
+```
 
 • Observe the GUI window (a turtle in a colored canvas). Keep this terminal running.
 
 # 3) Start teleop to control the turtle (Terminal B)
 
 
-| source /opt/ros/jazzy/setup.bash<br>ros2 run turtlesim turtle_teleop_key |
-| --- |
+```bash
+source /opt/ros/jazzy/setup.bash
+ros2 run turtlesim turtle_teleop_key
+```
 
 
 • Use keyboard arrows (or the keys shown) to move the turtle. Record a short video or note actions in the report.
@@ -57,8 +65,11 @@ Each numbered step should be executed and documented in your report. Use separat
 # 4) Inspect nodes (Terminal C)
 
 
-| source /opt/ros/jazzy/setup.bash<br>ros2 node list<br>ros2 node info /turtlesim |
-| --- |
+```bash
+source /opt/ros/jazzy/setup.bash
+ros2 node list
+ros2 node info /turtlesim
+```
 
 
 • Save the outputs in your report (copy-paste). Explain in one sentence what the output shows.
@@ -66,8 +77,11 @@ Each numbered step should be executed and documented in your report. Use separat
 # 5) Inspect topics (Terminal C)
 
 
-| ros2 topic list<br>ros2 topic info /turtle1/pose<br>ros2 topic info /turtle1/cmd_vel |
-| --- |
+```bash
+ros2 topic list
+ros2 topic info /turtle1/pose
+ros2 topic info /turtle1/cmd_vel
+```
 
 
 • In the report, note message types (e.g. turtlesim/msg/Pose or geometry_msgs/msg/Twist )and publisher/subscriber counts.
@@ -75,8 +89,9 @@ Each numbered step should be executed and documented in your report. Use separat
 # 6) Echo messages live (Terminal D)
 
 
-| ros2 topic echo /turtle1/pose |
-| --- |
+```bash 
+ros2 topic echo /turtle1/pose
+```
 
 
 • While moving the turtle with Teleop, observe pose updates printed to the terminal. Add a short note in your report describing one example message feld (e.g. x, y, theta).
@@ -86,9 +101,9 @@ Each numbered step should be executed and documented in your report. Use separat
 # 7) Manually publish a velocity (Terminal E)
 
 
-| ros2 topic pub /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 1.0}}" |
-| --- |
-
+```bash
+ros2 topic pub /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 1.0}}"
+```
 
 • Observe the turtle react. Document what happened and how the published message felds relate to the motion.
 
@@ -97,20 +112,24 @@ Each numbered step should be executed and documented in your report. Use separat
 • List services:
 
 
-| ros2 service list  |
-| --- |
+```bash
+ros2 service list
+```
 
 
 • Reset the simulator:
 
 
-| ros2 service call /reset std_srvs/srv/Empty "{}" |
-| --- |
+```bash
+ros2 service call /reset std_srvs/srv/Empty "{}"
+```
 
 
 • Teleport the turtle (example):
 
+```bash
 ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 5.0, y: 5.0, theta: 1.57}"
+```
 
 • Explain in your report how the service call difers from publishing a topic (request/response vs streaming).
 
@@ -119,39 +138,49 @@ ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x:
 • List parameters on turtlesim:
 
 
-| ros2 param list /turtlesim |
-| --- |
+```bash
+ros2 param list /turtlesim
+```
 
 
 • Get a parameter:
 
+```bash
 ros2 param get /turtlesim background_r
+```
 
 • Change the background color (example):
 
 
-| ros2 param set /turtlesim background_r 200<br>ros2 param set /turtlesim background_g 200  |
-| --- |
+```bash
+ros2 param set /turtlesim background_r 200
+ros2 param set /turtlesim background_g 200 
+```
 
 
 <!-- 3 -->
 
+```bash
 ros2 param set /turtlesim background_b 200
+```
 
+```bash
 ros2 service call /clear std_srvs/srv/Empty "{}"
-
+```
 • Dump parameters to a YAML fle:
 
 
-| ros2 param dump /turtlesim &gt; turtle_params.yaml |
-| --- |
+```bash
+ros2 param dump /turtlesim &gt; turtle_params.yaml
+```
 
 
 • (Optional) Load parameters back:
 
 
-| ros2 param load /turtlesim turtle_params.yaml |
-| --- |
+```bash
+ros2 param load /turtlesim turtle_params.yaml 
+```
 
 
 • Add the turtle_params.yaml fle to your submission.
