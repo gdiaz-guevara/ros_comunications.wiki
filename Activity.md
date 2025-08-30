@@ -56,5 +56,5 @@ ros2 param set /turtlesim background_r 200
 
 ## Navigation
 
-- [Back to ROS Environments](ROS-Environments.md)  
-- [Next: References](References.md)
+- [Back to ROS Environments](ROS-Environments)  
+- [Next: References](References)

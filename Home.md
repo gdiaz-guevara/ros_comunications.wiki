@@ -7,14 +7,14 @@ This guide introduces you to the essential ROS 2 concepts: environments, nodes, 
 
 ## Sections
 
-- [ROS Environments](ROS-Environments.md)
-- [Activity](Activity.md)
-- [Topics (Next Section)](Topics.md)
+- [ROS Environments](ROS-Environments)
+- [Activity](Activity)
+- [Topics (Next Section)](Topics)
 
 ---
 
 ## Navigation
 
-- [Go to ROS Environments](ROS-Environments.md)
-- [Go to Activity](Activity.md)
-- [Next Section: Topics](Topics.md)
+- [Go to ROS Environments](ROS-Environments)
+- [Go to Activity](Activity)
+- [Next Section: Topics](Topics)

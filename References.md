@@ -8,5 +8,5 @@
 
 ## Navigation
 
-- [Back to Activity](Activity.md)
+- [Back to Activity](Activity)
 - [Return to Home](Home.md)

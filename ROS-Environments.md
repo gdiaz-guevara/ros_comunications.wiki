@@ -167,4 +167,4 @@ After `colcon build`, folders `build/`, `install/`, and `log/` will appear.
 ## Navigation
 
 - [Back to Home](Home.md)  
-- [Next: Activity](Activity.md)
+- [Next: Activity](Activity)
