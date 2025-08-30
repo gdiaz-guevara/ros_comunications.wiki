@@ -9,4 +9,4 @@
 ## Navigation
 
 - [Back to Activity](Activity)
-- [Return to Home](Home.md)
+- [Return to Home](Home)
