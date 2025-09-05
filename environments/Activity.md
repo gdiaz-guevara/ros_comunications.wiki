@@ -191,3 +191,15 @@ ros2 param load /turtlesim turtle_params.yaml
 
 • If parameters don’t change visually: call the /clear service to refresh the turtlesim window.
 
+# References
+
+- [ROS 2 Jazzy Documentation](https://docs.ros.org/en/jazzy/)
+- [Colcon Build Tool](https://colcon.readthedocs.io)
+- [Turtlesim Tutorial](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Introducing-Turtlesim/Introducing-Turtlesim.html)
+
+---
+
+## Navigation
+
+- [Back to Home](Home)  
+- [Back to ROS Environments](ROS-Environments)

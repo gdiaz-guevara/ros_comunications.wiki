@@ -8,13 +8,6 @@ This guide introduces you to the essential ROS 2 concepts: environments, nodes, 
 ## Sections
 
 - [ROS Environments](ROS-Environments)
-- [Activity](Activity)
-- [Topics (Next Section)](Topics)
-
----
-
-## Navigation
-
-- [Go to ROS Environments](ROS-Environments)
-- [Go to Activity](Activity)
-- [Next Section: Topics](Topics)
+- [Workspace](workspace)
+- [Package](package)
+- [Topics](ROS-Topics)
