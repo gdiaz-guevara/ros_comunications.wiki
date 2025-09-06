@@ -27,7 +27,6 @@ Go to `ras_topics/` folder and create `publisher_py.py`.
 ### Step 2 – Imports
 ```python
 import rclpy
-from rclpy.node import Node
 from std_msgs.msg import String
 import time
 ```
@@ -61,28 +60,23 @@ while rclpy.ok():
 ### Full Code
 ```python
 import rclpy
-from rclpy.node import Node
 from std_msgs.msg import String
 import time
 
 def main():
     rclpy.init()
-    node: Node = rclpy.create_node('simple_string_publisher')
+    node = rclpy.create_node('simple_string_publisher')
     pub = node.create_publisher(String, 'chatter', 10)
     i = 0
-    try:
-        while rclpy.ok():
-            msg = String()
-            msg.data = f'Hello ROS 2 Jazzy! Count: {i}'
-            pub.publish(msg)
-            node.get_logger().info(f'Published: "{msg.data}"')
-            time.sleep(0.5)
-            i += 1
-    except KeyboardInterrupt:
-        node.get_logger().info('Stopped by user')
-    finally:
-        node.destroy_node()
-        rclpy.shutdown()
+    while rclpy.ok():
+        msg = String()
+        msg.data = f'Hello ROS 2 Jazzy! Count: {i}'
+        pub.publish(msg)
+        node.get_logger().info(f'Published: "{msg.data}"')
+        time.sleep(0.5)
+        i += 1
+    node.destroy_node()
+    rclpy.shutdown()
 ```
 
 

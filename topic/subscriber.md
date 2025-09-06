@@ -24,7 +24,6 @@ ras_ws/
 ### Step 1 – Imports
 ```python
 import rclpy
-from rclpy.node import Node
 from std_msgs.msg import String
 ```
 
@@ -49,7 +48,6 @@ This keeps the node alive and listening.
 ### Full Code
 ```python
 import rclpy
-from rclpy.node import Node
 from std_msgs.msg import String
 
 def callback(msg):
@@ -57,15 +55,11 @@ def callback(msg):
 
 def main():
     rclpy.init()
-    node: Node = rclpy.create_node('simple_string_subscriber')
+    node = rclpy.create_node('simple_string_subscriber')
     sub = node.create_subscription(String, 'chatter', callback, 10)
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        node.get_logger().info('Stopped by user')
-    finally:
-        node.destroy_node()
-        rclpy.shutdown()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
 ```
 
 ## Navigation
