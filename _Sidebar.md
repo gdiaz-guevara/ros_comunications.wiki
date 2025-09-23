@@ -25,9 +25,9 @@
 
 ## ROS 2 Services
 
-- [📑 Service Index](Home)
-- [📘 Service Theory](Home)
-- [🖥️ Server](Home)
-- [🧑‍💻 Client](Home)
-- [🔗 Service Integration](Home)
-- [🎯 Service Activity](Home)
+- [📑 Service Index](service_index)
+- [📘 Service Theory](service_theory)
+- [🖥️ Server](service_server)
+- [🧑‍💻 Client](service_client)
+- [🔗 Service Integration](service_integration)
+- [🎯 Service Activity](service_activity)
