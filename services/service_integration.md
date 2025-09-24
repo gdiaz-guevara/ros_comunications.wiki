@@ -1,59 +1,111 @@
-# ROS 2 Jazzy - Service Guide
+# Service Integration — Entry points, Build & Run
 
-## Introduction
+This page shows how to integrate the server and client into the package as proper executables (`sum_server` and `sum_client`), how to validate the project structure, and how to build/run the package.
 
-This guide is oriented to cover about services in ROS 2 Jazzy, step-by-step.
-
-Covering from theory, implementation of servers and clients, building the package and testing the learned with an activity.
-
-## What are Services?
-
-A **service** in ROS 2 connects two nodes in a **synchronous exchange**:
-
-- A **client** sends a **request**.
-- A **server** processes the request and sends back a **response**.
-
-This makes services perfect for tasks like:
-
-### Key Features
-
-- **Synchronous communication:** Client waits for a response.
-- **Two-way interaction:** Unlike topics that are one-way.
-- **Strongly typed:** each service has a specific type that relates the *request* and *response*.
-
-### Server–Client Model
-
-- **Server**: Provides the service, defines how to handle incoming requests, and creates responses.
-- **Client**: Sends the request, waits for the server’s response, and uses the returned data.
-
-### Why are services important?
-
-Services are essential when you need to manage requests for processes and the tasks are **event-driven**, for example, asking a calculation for a move based on the structure of the robot.
-
-## Services and `.srv` Files
-
-Every ROS 2 service is defined by a **`.srv` file**.
-
-- These files describe the **request** and **response** data structures, separated by three dashes `---`
-- Located in the `srv/` folder of a ROS 2 package.
-
-Example:
-
-```srv
-# Example: AddTwoInts.srv
-# Request
-int64 a
-int64 b
 ---
-# Response
-int64 sum
-```
 
-Some common examples are:
+## Folder structure
 
-- `std_srvs` --> Standard services like empty, set boolean and trigger.
-- Turtlesim services --> Oriented to spawn, set color, kill or teleport turtles.
-- Services for specific packages like *navigation*, *moveit*, *geography*, among others.
+Ensure your structure before building:
+
+~~~bash
+ros2_ws/
+└── src/
+    └── ras_services/
+        ├── package.xml
+        ├── setup.py
+        ├── resource/
+        │   └── ras_services
+        └── ras_services/
+            ├── __init__.py
+            ├── sum_server.py
+            └── sum_client.py
+~~~
+
+## `package.xml`
+
+Make sure `package.xml` contains something like:
+
+~~~xml
+<?xml version="1.0"?>
+<package format="3">
+  <name>ras_services</name>
+  <version>0.0.0</version>
+  <description>Example service package</description>
+  <maintainer email="you@example.com">You</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>turtlesim</depend>
+  <depend>example_interfaces</depend>
+</package>
+~~~
+
+## `setup.py`
+
+Do not forget to add the executables
+
+~~~python
+from setuptools import setup
+import os
+
+package_name = 'ras_services'
+
+setup(
+    name=package_name,
+    version='0.0.0',
+    packages=[package_name],
+    data_files=[
+        ('share/ament_index/resource_index/packages',
+            [os.path.join('resource', package_name)]),
+        ('share/' + package_name, ['package.xml']),
+    ],
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='You',
+    maintainer_email='you@example.com',
+    description='AddTwoInts service examples (sum_server / sum_client)',
+    license='Apache-2.0',
+    entry_points={
+        'console_scripts': [
+            'sum_server = ras_services.sum_server:main',
+            'sum_client = ras_services.sum_client:main',
+        ],
+    },
+)
+~~~
+
+## Build & run
+
+1. **From your workspace root**
+
+   ~~~bash
+   cd ~/ros2_ws
+   colcon build --packages-select my_service_pkg
+   ~~~
+
+2. **Source**
+
+   ~~~bash
+   source install/setup.bash
+   ~~~
+
+3. **Run the server**
+
+   ~~~bash
+   ros2 run my_service_pkg sum_server
+   ~~~
+
+4. **In a another terminal (source the workspace there too), and run the client with two integers**:
+
+   ~~~bash
+   source ~/ros2_ws/install/setup.bash
+   ros2 run my_service_pkg sum_client 23 40
+   ~~~
+
+5. Check the result and logs
 
 ## Navigation
 
