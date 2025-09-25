@@ -83,7 +83,7 @@ setup(
 
    ~~~bash
    cd ~/ros2_ws
-   colcon build --packages-select my_service_pkg
+   colcon build --packages-select ras_services
    ~~~
 
 2. **Source**
@@ -95,14 +95,14 @@ setup(
 3. **Run the server**
 
    ~~~bash
-   ros2 run my_service_pkg sum_server
+   ros2 run ras_services sum_server
    ~~~
 
 4. **In a another terminal (source the workspace there too), and run the client with two integers**:
 
    ~~~bash
    source ~/ros2_ws/install/setup.bash
-   ros2 run my_service_pkg sum_client 23 40
+   ros2 run ras_services sum_client 23 40
    ~~~
 
 5. Check the result and logs

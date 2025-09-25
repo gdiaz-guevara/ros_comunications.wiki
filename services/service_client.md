@@ -53,7 +53,7 @@ Let's consider the next info:
 
     ~~~python
     if not client.wait_for_service(timeout_sec=5.0):
-        node.get_logger().error("Service not available, exiting...")
+        print("Service not available, exiting...")
         rclpy.shutdown()
         sys.exit(1)
     ~~~
@@ -77,9 +77,9 @@ Let's consider the next info:
     future = client.call_async(request)
     rclpy.spin_until_future_complete(node, future)
     if future.result() is not None:
-        node.get_logger().info(f"Result: {request.a} + {request.b} = {future.result().sum}")
+    print(f"Result: {request.a} + {request.b} = {future.result().sum}")
     else:
-        node.get_logger().error("Service call failed")
+        print("Service call failed")
     ~~~
 
 7. **Shutdown**
@@ -102,12 +102,12 @@ def main():
     client = node.create_client(AddTwoInts, "add_two_ints")
 
     if not client.wait_for_service(timeout_sec=5.0):
-        node.get_logger().error("Service not available, exiting...")
+        print("Service not available, exiting...")
         rclpy.shutdown()
         sys.exit(1)
 
     if len(sys.argv) != 3:
-        node.get_logger().error("Usage: ros2 run my_service_pkg add_two_ints_client X Y")
+        print("Usage: ros2 run ras_services add_two_ints_client X Y")
         rclpy.shutdown()
         sys.exit(1)
 
@@ -119,9 +119,9 @@ def main():
     rclpy.spin_until_future_complete(node, future)
 
     if future.result() is not None:
-        node.get_logger().info(f"Result: {request.a} + {request.b} = {future.result().sum}")
+        print(f"Result: {request.a} + {request.b} = {future.result().sum}")
     else:
-        node.get_logger().error("Service call failed")
+        print("Service call failed")
 
     rclpy.shutdown()
 
