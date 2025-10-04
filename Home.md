@@ -11,4 +11,4 @@ This guide introduces you to the essential ROS 2 concepts: environments, nodes, 
 - [Workspace](workspace)
 - [Package](package)
 - [Topics](ROS-Topics)
-- [Continue](continue.md)
+- [Continue](continue)
