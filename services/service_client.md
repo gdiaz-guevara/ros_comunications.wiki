@@ -129,7 +129,7 @@ if __name__ == "__main__":
     main()
 ~~~
 
-## Navigation
-
-* [⬅️ Back to Server](server)
-* [➡️ Next: Service Integration](service_integration)
+Navigation
+- [Go to: Home](Home)
+- [⬅️ Back to Server](service_server)
+- [➡️ Next: Service Integration](service_integration)
