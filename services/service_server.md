@@ -116,7 +116,7 @@ if __name__ == "__main__":
 
 ---
 
-## Navigation
-
+Navigation
 - [Go to: Home](Home)
-- [Go to: Services](service_index)
+- [⬅️ Back to Theory](service_theory)
+- [➡️ Next: Service Client](service_client)
