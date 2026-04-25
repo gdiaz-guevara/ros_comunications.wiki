@@ -57,5 +57,5 @@ Some common examples are:
 
 Navigation
 - [Go to: Home](Home)
-- [⬅️ Back to Index](server_index)
+- [⬅️ Back to Index](service_index)
 - [➡️ Next: Service Server](service_server)
