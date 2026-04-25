@@ -55,7 +55,7 @@ Some common examples are:
 - Turtlesim services --> Oriented to spawn, set color, kill or teleport turtles.
 - Services for specific packages like *navigation*, *moveit*, *geography*, among others.
 
-## Navigation
-
+Navigation
 - [Go to: Home](Home)
-- [Go to: Services](service_index)
+- [⬅️ Back to Index](server_index)
+- [➡️ Next: Service Server](service_server)
