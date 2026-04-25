@@ -107,7 +107,7 @@ setup(
 
 5. Check the result and logs
 
-## Navigation
-
+Navigation
 - [Go to: Home](Home)
-- [Go to: Services](service_index)
+- [⬅️ Back to Client](service_client)
+- [➡️ Next: Service Activity](service_activity)
