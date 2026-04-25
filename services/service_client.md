@@ -132,4 +132,4 @@ if __name__ == "__main__":
 ## Navigation
 
 * [⬅️ Back to Server](server.md)
-* [➡️ Next: Service Integration](service_integration.md)
+* [➡️ Next: Service Integration](service_integration)
