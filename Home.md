@@ -11,7 +11,7 @@ This guide introduces you to the essential ROS 2 concepts: environments, nodes, 
 - [Workspace](workspace)
 - [Package](package)
 - [Topics](ROS-Topics)
-- [Services](service_theory.md)
+- [Services](service_theory)
 - [Custom Msg and Services](custom)
 - [Timer](timer)
 - [Parameter](parameter)
