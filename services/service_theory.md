@@ -1,61 +1,89 @@
-# ROS 2 Jazzy - Service Guide
+🏠 [Home](Home) › [4 · Services](service_index) › **Services Theory**
 
-## Introduction
+# 4 · Services — Theory
 
-This guide is oriented to cover about services in ROS 2 Jazzy, step-by-step.
+## 1. What is a service?
 
-Covering from theory, implementation of servers and clients, building the package and testing the learned with an activity.
+A **service** connects two nodes with a **request → response** exchange:
 
-## What are Services?
+- the **client** sends a **request** and waits;
+- the **server** receives it, does the work in a callback, and sends back **one response**.
 
-A **service** in ROS 2 connects two nodes in a **synchronous exchange**:
+> 💡 Analogy: a **phone call**. You call (request), the other person answers (response), the call ends. A topic, instead, is a radio station that never stops broadcasting.
 
-- A **client** sends a **request**.
-- A **server** processes the request and sends back a **response**.
+### Topic or service?
 
-This makes services perfect for tasks like:
+| | Topic | Service |
+|-|-------|---------|
+| Direction | One‑way: publisher → subscribers | Two‑way: request → response |
+| Rhythm | Continuous stream | Only when someone asks |
+| Who receives | Every subscriber | Only the client that asked |
+| Waits for an answer? | No | Yes |
+| Typical use | Sensor data, velocity commands, robot state | Do a calculation, reset, change a mode, spawn an object, save a map |
+| turtlesim example | `/turtle1/cmd_vel`, `/turtle1/pose` | `/spawn`, `/reset`, `/turtle1/set_pen` |
 
-### Key Features
+**Rule of thumb:** if the data is produced **all the time**, use a topic. If it is an **event** that needs a confirmation or a result, use a service.
 
-- **Synchronous communication:** Client waits for a response.
-- **Two-way interaction:** Unlike topics that are one-way.
-- **Strongly typed:** each service has a specific type that relates the *request* and *response*.
+> ⚠️ A service should answer **fast**. For long tasks (move an arm for 10 s, navigate to a point) ROS 2 uses **actions**, which also give progress feedback (not covered in this course).
 
-### Server–Client Model
-
-- **Server**: Provides the service, defines how to handle incoming requests, and creates responses.
-- **Client**: Sends the request, waits for the server’s response, and uses the returned data.
-
-### Why are services important?
-
-Services are essential when you need to manage requests for processes and the tasks are **event-driven**, for example, asking a calculation for a move based on the structure of the robot.
-
-## Services and `.srv` Files
-
-Every ROS 2 service is defined by a **`.srv` file**.
-
-- These files describe the **request** and **response** data structures, separated by three dashes `---`
-- Located in the `srv/` folder of a ROS 2 package.
-
-Example:
-
-```srv
-# Example: AddTwoInts.srv
-# Request
-int64 a
-int64 b
 ---
-# Response
-int64 sum
+
+## 2. Service types and `.srv` files
+
+Every service has a **type**, defined in a `.srv` file with two parts separated by `---`:
+
+```text
+# example_interfaces/srv/AddTwoInts
+int64 a        # ┐ REQUEST: what the client sends
+int64 b        # ┘
+---
+int64 sum      # ← RESPONSE: what the server answers
 ```
 
-Some common examples are:
+See it with:
 
-- `std_srvs` --> Standard services like empty, set boolean and trigger.
-- Turtlesim services --> Oriented to spawn, set color, kill or teleport turtles.
-- Services for specific packages like *navigation*, *moveit*, *geography*, among others.
+```bash
+ros2 interface show example_interfaces/srv/AddTwoInts
+```
 
-Navigation
-- [Go to: Home](Home)
-- [⬅️ Back to Index](service_index)
-- [➡️ Next: Service Server](service_server)
+In Python, each service type gives you two classes: `AddTwoInts.Request` (fields `a`, `b`) and `AddTwoInts.Response` (field `sum`).
+
+Common service types:
+
+| Package | Types | Use |
+|---------|-------|-----|
+| `std_srvs` | `Empty`, `Trigger`, `SetBool` | Do something / turn something on or off |
+| `example_interfaces` | `AddTwoInts`… | Examples (the one we use) |
+| `turtlesim` | `Spawn`, `Kill`, `SetPen`, `TeleportAbsolute` | Control turtlesim |
+| Others | Navigation, MoveIt, maps… | Each package defines its own |
+
+```bash
+ros2 interface show std_srvs/srv/SetBool
+```
+
+```text
+bool data # e.g. for hardware enabling / disabling
+---
+bool success   # indicate successful run of triggered service
+string message # informational, e.g. for error messages
+```
+
+---
+
+## 3. Calling a service from the terminal
+
+You already did it in [module 1](ROS-Environments#34-services):
+
+```bash
+ros2 service list                     # which services exist
+ros2 service type /spawn              # its type
+ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, theta: 0.0, name: 'turtle2'}"
+```
+
+In the next pages you will write the **server** and the **client** yourself.
+
+---
+
+| ⬅️ Previous | Module | Next ➡️ |
+|:--|:--:|--:|
+| [Services Overview](service_index) | [4 · Services](service_index) | [Service Server](service_server) |

@@ -1,96 +1,99 @@
+🏠 [Home](Home) › [4 · Services](service_index) › **📝 Services Activity**
 
-# 🛠️ ROS 2 Services – Workshop
+# 📝 Activity 4 — Services
 
-This activity is designed to practice **services in ROS 2 Jazzy**. Let's practice about **call services**, **write simple servers**, and **write simple clients**.
+Three levels: write your own server and client, then use the services that turtlesim already offers. Write everything in your package `ras_services` and register each node in `setup.py`.
 
-## Level 1 – The Switch
+> 💡 Before using any service, check its type and fields: `ros2 service type <name>` and `ros2 interface show <type>`.
 
-### Goal
+---
 
-Use the `std_srvs/SetBool` service to simulate turning **a robot operation ON/OFF**.
+## Level 1 — The switch
 
-### Steps
+**Goal:** use `std_srvs/srv/SetBool` to turn a robot operation **ON / OFF**.
 
-1. Create a **server** (`operation_server`) that accepts a `SetBool` request.
+```bash
+ros2 interface show std_srvs/srv/SetBool
+```
 
-   * If `True` → print: `"Operation started successfully!"`.
-   * If `False` → print: `"Operation stopped safely."`.
+```text
+bool data
+---
+bool success
+string message
+```
 
-2. Create a **client** (`operation_client`) to send either `True` or `False`.
+1. **Server** `operation_server` — offers `/operation` (`SetBool`):
+   - `data == True` → logs `Operation started successfully!` and answers `success = True`, `message = 'started'`.
+   - `data == False` → logs `Operation stopped safely.` and answers `success = True`, `message = 'stopped'`.
+   - Bonus: if the operation is **already** in the requested state, answer `success = False` and explain it in `message` (you need a global variable that remembers the state).
+2. **Client** `operation_client` — sends `True` or `False` from the command line and prints the `message` of the response.
 
-3. Run the service with:
-
-~~~bash
+```bash
 ros2 run ras_services operation_server
 ros2 run ras_services operation_client true
-~~~
+ros2 run ras_services operation_client false
+```
 
-### Considerations
+💡 `sys.argv[1]` is **text**. Convert it: `request.data = (sys.argv[1] == 'true')`.
 
-* The service is already defined in the ROS 2 installation (`std_srvs/SetBool`).
+💡 Test your server first from the terminal: `ros2 service call /operation std_srvs/srv/SetBool "{data: true}"`.
 
-## Level 2 – Turtle Reset
+---
 
-### Goal
+## Level 2 — Turtle reset
 
-Use an available service in turtlesim: `clear` or `reset`.
+**Goal:** call a service that turtlesim already offers.
 
-### Steps
+1. Start turtlesim and move the turtle around with `turtle_teleop_key`.
+2. Look at the available services: `ros2 service list`.
+3. Write `reset_client`, a client that calls `/reset` (turtle back to the center, drawing erased) **or** `/clear` (only erases the drawing). Choose with a command‑line argument: `ros2 run ras_services reset_client clear`.
+4. **Bonus:** instead of calling once, call `/clear` **every 5 seconds**, 3 times, from the same node.
 
-1. Launch turtlesim:
+💡 Both use `std_srvs/srv/Empty`: the request has no fields, so you just send `Empty.Request()`.
 
-   ~~~bash
-   ros2 run turtlesim turtlesim_node
-   ~~~
+---
 
-2. Move the turtle around
+## Level 3 — Turtle choreography
 
-   ~~~bash
-   ros2 run turtlesim turtle_teleop_key
-   ~~~
+**Goal:** chain **several services** in one node.
 
-3. Explore available services:
+| Service | Type | Does |
+|---------|------|------|
+| `/spawn` | `turtlesim/srv/Spawn` | Creates a turtle at `x, y, theta` with a `name` |
+| `/<name>/set_pen` | `turtlesim/srv/SetPen` | Changes the pen color `r g b`, `width`, `off` |
+| `/<name>/teleport_absolute` | `turtlesim/srv/TeleportAbsolute` | Moves a turtle instantly to `x, y, theta` (drawing a line) |
 
-   ~~~bash
-   ros2 service list
-   ~~~
+Write `choreography`:
 
-4. Write a **client node** (`reset_client`) to call `/reset` (returns the turtle to the center) or clear the board with `/clear`
+1. Spawn **3 turtles** at different positions.
+2. Give each one a **different pen color**.
+3. Teleport them **in sequence** to draw a figure (a triangle, a square, a star…).
 
-5. **Bonus**: Instead of calling once, make tit multiple times on the same node.
+💡 One client per service name. A small helper avoids repeating code:
 
-### Considerations
+```python
+def call(client, request):
+    global node
+    future = client.call_async(request)
+    rclpy.spin_until_future_complete(node, future)
+    return future.result()
+```
 
-* Do not forget to check the type of the services with **ros2 service info** and **ros2 interface show**
+💡 Remember: each new turtle has its **own** services: `/turtle2/set_pen`, `/turtle2/teleport_absolute`…
 
-## Level 3 – Turtle Moving Around
+**Group version:** with the same `ROS_DOMAIN_ID` as some classmates, draw a figure **together** on one turtlesim. Agree on different turtle names first: two `/spawn` calls with the same name fail.
 
-### Goal
+---
 
-Control the turtle using **multiple services** in sequence, like a choreography.
+## Deliverables
 
-### Steps
+- Your package with `operation_server`, `operation_client`, `reset_client` and `choreography`.
+- Screenshots: the terminals of level 1, turtlesim before and after level 2, and the drawing of level 3.
+- Answer in your report: *why is a service (and not a topic) the right choice for the switch of level 1?*
 
-1. Services to use:
+---
 
-   * `/spawn` → create extra turtles.
-   * `/set_pen` → change pen color.
-   * `/teleport_absolute` → teleport a turtle.
-
-2. Activity idea:
-
-   * Spawn 3 turtles at different positions.
-   * Give each one a different pen color.
-   * Teleport them in sequence to “draw” a simple figure (like a line, a triangle or a square).
-
-3. Try connecting with other students and check what you can come up
-
-### Considerations
-
-* If doing the exercise with others, remember to have different names of turtles and to not spawn turtles with the same name.
-* Do not forget to check the type of the services with **ros2 service info** and **ros2 interface show**
-
-## Navigation
-
-* [Go to: Home](Home)
-* [Go to: Services](service_index)
+| ⬅️ Previous | Module | Next ➡️ |
+|:--|:--:|--:|
+| [Register, Build & Run](service_integration) | [4 · Services](service_index) | [Timers](timer) |

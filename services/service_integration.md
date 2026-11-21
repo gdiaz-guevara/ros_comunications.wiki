@@ -1,113 +1,97 @@
-# Service Integration — Entry points, Build & Run
+🏠 [Home](Home) › [4 · Services](service_index) › **Register, Build & Run**
 
-This page shows how to integrate the server and client into the package as proper executables (`sum_server` and `sum_client`), how to validate the project structure, and how to build/run the package.
+# 4 · Register, Build and Run
 
----
+## 1. Check the files
 
-## Folder structure
+```text
+ras_ws/src/ras_services/
+├── package.xml
+├── setup.py
+├── resource/
+│   └── ras_services
+└── ras_services/
+    ├── __init__.py
+    ├── sum_server.py
+    └── sum_client.py
+```
 
-Ensure your structure before building:
+## 2. `package.xml`
 
-~~~bash
-ros2_ws/
-└── src/
-    └── ras_services/
-        ├── package.xml
-        ├── setup.py
-        ├── resource/
-        │   └── ras_services
-        └── ras_services/
-            ├── __init__.py
-            ├── sum_server.py
-            └── sum_client.py
-~~~
+`ros2 pkg create` already wrote the dependencies. Check that these lines exist:
 
-## `package.xml`
-
-Make sure `package.xml` contains something like:
-
-~~~xml
-<?xml version="1.0"?>
-<package format="3">
-  <name>ras_services</name>
-  <version>0.0.0</version>
-  <description>Example service package</description>
-  <maintainer email="you@example.com">You</maintainer>
-  <license>Apache-2.0</license>
-
-  <buildtool_depend>ament_python</buildtool_depend>
-
+```xml
   <depend>rclpy</depend>
-  <depend>turtlesim</depend>
   <depend>example_interfaces</depend>
-</package>
-~~~
+  <depend>std_srvs</depend>
+  <depend>turtlesim</depend>
+```
 
-## `setup.py`
+## 3. `setup.py`
 
-Do not forget to add the executables
+Add the two executables to `console_scripts`:
 
-~~~python
-from setuptools import setup
-import os
-
-package_name = 'ras_services'
-
-setup(
-    name=package_name,
-    version='0.0.0',
-    packages=[package_name],
-    data_files=[
-        ('share/ament_index/resource_index/packages',
-            [os.path.join('resource', package_name)]),
-        ('share/' + package_name, ['package.xml']),
-    ],
-    install_requires=['setuptools'],
-    zip_safe=True,
-    maintainer='You',
-    maintainer_email='you@example.com',
-    description='AddTwoInts service examples (sum_server / sum_client)',
-    license='Apache-2.0',
+```python
     entry_points={
         'console_scripts': [
             'sum_server = ras_services.sum_server:main',
             'sum_client = ras_services.sum_client:main',
         ],
     },
-)
-~~~
+```
 
-## Build & run
+## 4. Build and run
 
-1. **From your workspace root**
+```bash
+cd ~/ras_ws
+colcon build --symlink-install --packages-select ras_services
+source install/setup.bash
+```
 
-   ~~~bash
-   cd ~/ros2_ws
-   colcon build --packages-select ras_services
-   ~~~
+**Terminal 1 — server:**
 
-2. **Source**
+```bash
+ros2 run ras_services sum_server
+```
 
-   ~~~bash
-   source install/setup.bash
-   ~~~
+```text
+[INFO] [...] [add_two_ints_server]: Service server ready: /add_two_ints
+```
 
-3. **Run the server**
+**Terminal 2 — client** (source the workspace there too):
 
-   ~~~bash
-   ros2 run ras_services sum_server
-   ~~~
+```bash
+ros2 run ras_services sum_client 23 40
+```
 
-4. **In a another terminal (source the workspace there too), and run the client with two integers**:
+```text
+[INFO] [...] [add_two_ints_client]: Result: 23 + 40 = 63
+```
 
-   ~~~bash
-   source ~/ros2_ws/install/setup.bash
-   ros2 run ras_services sum_client 23 40
-   ~~~
+And terminal 1 shows `Request: 23 + 40 = 63`.
 
-5. Check the result and logs
+✅ **Checkpoint** — also try:
 
-Navigation
-- [Go to: Home](Home)
-- [⬅️ Back to Client](service_client)
-- [➡️ Next: Service Activity](service_activity)
+| Command | Expected |
+|---------|----------|
+| `ros2 run ras_services sum_client 5` | `Usage: ros2 run ras_services sum_client A B` |
+| Stop the server, then `ros2 run ras_services sum_client 1 2` | After 5 s: `Service /add_two_ints not available. Is sum_server running?` |
+| `ros2 service list` (server running) | `/add_two_ints` is in the list |
+| `ros2 service type /add_two_ints` | `example_interfaces/srv/AddTwoInts` |
+
+## 5. Common problems
+
+| Problem | Cause → fix |
+|---------|-------------|
+| The client waits 5 s and fails | The server is not running, or the service names differ (`add_two_ints` in both files) |
+| `ValueError: invalid literal for int()` | You passed a non‑integer: `sum_client 2.5 3`. `AddTwoInts` uses integers |
+| The server shows the request but the client gets nothing | The callback does not `return response` |
+| `No executable found` | Missing line in `setup.py`, or you did not rebuild and source |
+
+Next: 📝 [Services activity](service_activity).
+
+---
+
+| ⬅️ Previous | Module | Next ➡️ |
+|:--|:--:|--:|
+| [Service Client](service_client) | [4 · Services](service_index) | [📝 Services Activity](service_activity) |

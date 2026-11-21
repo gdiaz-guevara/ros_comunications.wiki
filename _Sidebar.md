@@ -1,45 +1,66 @@
-# Index
+### [🏠 Home](Home)
+**[0 · Environment Setup](Environment-Setup)**
 
-## Home
+<details>
+<summary><b>1 · ROS 2 Basics</b></summary>
 
-- [🏠✨  Home](Home)
+- [Nodes, topics, services, parameters](ROS-Environments)
+- 📝 [Activity](Activity)
+</details>
 
-## ROS 2 Environment
+<details>
+<summary><b>2 · Workspace & Packages</b></summary>
 
-- [🌍🤖  Environments](ROS-Environments)
-- [🏃‍♂️🎯  Env Activity](Activity)
+- [Workspace](workspace)
+- [Packages](package)
+</details>
 
-## ROS 2 Workspace and Packages
+<details>
+<summary><b>3 · Topics</b></summary>
 
-- [🛠️📂  Workspace](workspace)
-- [📦⚙️  Packages](package)
+- [Overview](ROS-Topics)
+- [Theory](theory_topics)
+- [Publisher](publisher)
+- [Subscriber](subscriber)
+- [Register, build & run](integrate_topic)
+- 📝 [Activity](activity_topic)
+</details>
 
-## ROS 2 Topics
+<details>
+<summary><b>4 · Services</b></summary>
 
-- [📚📡  Topics Index](ROS-Topics)
-- [📖📡  Topics Theory](theory_topics)
-- [📻➡️  Publisher](publisher)
-- [📻⬅️  Subscriber](subscriber)
-- [🔗📡  Topic Integration](integrate_topic)
-- [📡🎯 Topic Activity](activity_topic)
+- [Overview](service_index)
+- [Theory](service_theory)
+- [Server](service_server)
+- [Client](service_client)
+- [Register, build & run](service_integration)
+- 📝 [Activity](service_activity)
+</details>
 
-## ROS 2 Services
+**[5 · Timers](timer)**
 
-- [📑 Service Index](service_index)
-- [📘 Service Theory](service_theory)
-- [🖥️ Server](service_server)
-- [🧑‍💻 Client](service_client)
-- [🔗 Service Integration](service_integration)
-- [🎯 Service Activity](service_activity)
+**[6 · Custom Interfaces](custom)**
 
-## ROS 2 Custom Msg and Services
-- [🖥️ Custom Msg and Services](custom)
-## ROS 2 Timer
-- [📡 Timer](timer)
-## ROS 2 Parameter
-- [🧑‍💻 Parameter](parameter)
-## ROS 2 Launch Files
-- [🎯 Launch](launch)
+**[7 · Parameters](parameter)**
 
-## ROS 2 Communication Integration Activity
-- [📡🎯 Activity](activity_custom)
+<details>
+<summary><b>8 · Launch Files</b></summary>
+
+- [Launch files](launch)
+- 📝 [Integration activity](activity_custom)
+</details>
+
+<details>
+<summary><b>9 · Arduino & ESP32 (PlatformIO)</b></summary>
+
+- [Getting started](platformio_intro)
+- [Arduino basics](arduino_basics)
+- [ROS 2 → Arduino](serial_ros_to_arduino)
+- [Arduino → ROS 2](serial_arduino_to_ros)
+- [Servo control](servo_control)
+- [ESP32 over WiFi](esp32_wifi)
+- [Hardware guides](hardware_guides)
+- 📝 [Workshop & final project](platformio_activity)
+</details>
+
+**[🆘 Troubleshooting](Troubleshooting)**
